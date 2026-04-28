@@ -3,7 +3,7 @@
 Bayesian machine learning for Go — online, stateful, no raw data stored.
 
 ```
-go get github.com/placeholder/bayex
+go get github.com/yodoapp/bayex
 ```
 
 ## A/B Testing
@@ -166,7 +166,6 @@ for _, fw := range m.FeatureWeights() {
 ## Realistic example — churn scoring
 
 ```go
-scaler := bayex.NewMinMaxScaler()
 m := bayex.New()
 
 type Event struct {
@@ -183,7 +182,7 @@ for _, e := range loadHistoricalEvents() {
             "days_active":  e.DaysActive,
             "support_open": e.SupportOpen,
         },
-        Measured: e.ChurnedIn30,
+        Measured: e.ChurnedIn30, // already in [0, 1]
     })
 }
 
